@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="A bilingual hospitality social media agency landing page template with bold magenta typography, full-bleed imagery, services, references, workflow, and contact sections."
+    />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23df0567'/%3E%3Cpath d='M12 45h40v7H12zM16 12h18c10 0 16 5 16 14s-6 14-16 14H25v12h-9zM25 20v12h8c5 0 8-2 8-6s-3-6-8-6z' fill='%23fff6fa'/%3E%3C/svg%3E"
+    />
+    <title>PINK TABLE SOCIAL | Hospitality Social Template</title>
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const language =
+          params.get('locale') ||
+          params.get('lang') ||
+          params.get('language') ||
+          params.get('melius_locale');
+        const theme =
+          params.get('theme') ||
+          params.get('themeMode') ||
+          params.get('colorScheme') ||
+          params.get('melius_theme');
+
+        const storedLanguage = window.localStorage.getItem('hospitality-social-language');
+        const resolvedLanguage =
+          language === 'ja' || language === 'en'
+            ? language
+            : storedLanguage === 'ja' || storedLanguage === 'en'
+              ? storedLanguage
+              : 'en';
+
+        document.documentElement.lang = resolvedLanguage;
+        window.localStorage.setItem('hospitality-social-language', resolvedLanguage);
+
+        const storedTheme = window.localStorage.getItem('hospitality-social-theme');
+        const themePreference =
+          theme === 'light' || theme === 'dark' || theme === 'system'
+            ? theme
+            : storedTheme === 'light' || storedTheme === 'dark' || storedTheme === 'system'
+              ? storedTheme
+              : 'light';
+        const resolvedTheme =
+          themePreference === 'system'
+            ? window.matchMedia('(prefers-color-scheme: dark)').matches
+              ? 'dark'
+              : 'light'
+            : themePreference;
+
+        window.localStorage.setItem('hospitality-social-theme', themePreference);
+        document.documentElement.dataset.theme = resolvedTheme;
+        document.documentElement.dataset.themePreference = themePreference;
+        document.documentElement.classList.toggle('dark', resolvedTheme === 'dark');
+        document.documentElement.style.colorScheme = resolvedTheme;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

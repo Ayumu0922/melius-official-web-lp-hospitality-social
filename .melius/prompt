@@ -1,0 +1,18 @@
+Create a UI-only official Melius landing page template for a hospitality social media and creator marketing studio.
+
+Reference inspiration:
+- A bold full-bleed hospitality hero with fixed pill navigation.
+- Hot magenta, pale pink, and white as the dominant palette.
+- Huge condensed campaign typography, oversized statistics, and horizontal editorial sections.
+- Service blocks for content production, creator partnerships, and social growth.
+- Partner-style sample marks, testimonial cards, workflow steps, and a direct contact footer.
+
+Important constraints:
+- Do not reuse protected brand names, images, logos, or copy from any reference site.
+- Use the fictional sample brand "PINK TABLE SOCIAL".
+- Keep the template bilingual with Japanese and English copy.
+- Read language from locale, lang, language, or melius_locale query parameters before localStorage.
+- Read theme from theme, themeMode, colorScheme, or melius_theme query parameters before localStorage.
+- Support light, dark, and system theme query values before React mounts.
+- Keep all behavior UI-only. Do not add auth, payments, backend APIs, or platform integration files.
+- Use only data-melius-ui-id attributes for editable areas.
